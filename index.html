@@ -5,9 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>نحو تحصيلي أعلى</title>
 <meta name="claude:search" content="منصة عربية تفاعلية للتدريب على اختبار التحصيلي في الفيزياء للمرحلة الثانوية، مبادرة الثانوية التاسعة والثمانون. ثلاثون فصلًا في رحلة تعلم بمراحل: اكتشفي، القوانين، شاهدي، بطاقات، تدربي، اختبري. أكثر من ستمئة سؤال تحصيلي، ومختبر محاكاة تفاعلي، وتحدي الدقيقة، وبنك الأخطاء، واختبارات محاكية بمؤقت، ولوحة تقدم وتقرير مهارات. تصميم أبيض بلون التوتي والذهبي ويعمل على الجوال.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
@@ -19,11 +16,11 @@
  --ok:#16805a;--okbg:#e7f6ef;--bad:#cf3f35;--badbg:#fdeeec;--plum:#5b2a7c;
  --sh:0 1px 2px rgba(80,20,50,.05),0 8px 28px -12px rgba(120,20,70,.18);
  --r:18px;
- --kufi:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;
+ --kufi:Arial,sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 Arial,system-ui,sans-serif;overflow-x:hidden}
 a{color:var(--berry)}
 button{font:inherit;cursor:pointer}
 button:disabled{cursor:not-allowed;opacity:.5}
@@ -132,7 +129,7 @@ section.sec{padding:26px 0}
 .crumb{font-size:14px;color:var(--mute);margin-bottom:6px}
 .crumb a{color:var(--mute)}
 .chead h1{font-size:clamp(28px,4vw,40px);color:var(--berry2);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.chead h1 .no{font-size:15px;background:var(--gold2);color:#6b4700;border-radius:999px;padding:3px 12px;font-family:"IBM Plex Sans Arabic"}
+.chead h1 .no{font-size:15px;background:var(--gold2);color:#6b4700;border-radius:999px;padding:3px 12px;font-family:Arial}
 .lessons{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .lessons span{background:#fff;border:1px solid var(--line2);border-radius:999px;padding:3px 12px;font-size:14px}
 .mast{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
@@ -171,7 +168,7 @@ figcaption{text-align:center;color:var(--mute);font-size:14.5px;margin-top:8px}
 
 /* svg figures */
 svg .ax{stroke:var(--ink);stroke-width:1.5}
-svg .lb{fill:var(--ink);font:13px "IBM Plex Sans Arabic",sans-serif}
+svg .lb{fill:var(--ink);font:13px Arial,sans-serif}
 svg .lb.b{font-weight:700;fill:var(--berry)} svg .lb.w{fill:#fff;font-size:20px;font-weight:700} svg .lb.sm{font-size:10px}
 svg .lb.k1{fill:#d9730d;font-weight:700} svg .lb.k2{fill:var(--berry);font-weight:700}
 svg .c0{stroke:var(--ink);stroke-width:2} svg .c1{stroke:var(--berry);stroke-width:3;fill:none} svg .c2{stroke:#e08a00;stroke-width:3} svg .c3{stroke:#16805a;stroke-width:3}
@@ -263,7 +260,7 @@ svg .bg{stroke:#fff;stroke-width:6} svg .core{fill:#9e9e9e} svg .bar1{fill:#e08a
 .mk.hl p{color:#fde3ee}
 .mk p{margin:0;color:var(--mute);font-size:14.5px;flex:1}
 .mk .btn{align-self:flex-start}
-.report{width:100%;min-height:160px;border:1px solid var(--line2);border-radius:14px;padding:12px;font:14px/1.8 "IBM Plex Sans Arabic";color:var(--ink);background:var(--cream)}
+.report{width:100%;min-height:160px;border:1px solid var(--line2);border-radius:14px;padding:12px;font:14px/1.8 Arial;color:var(--ink);background:var(--cream)}
 
 /* ---------- المختبر ---------- */
 .labs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
