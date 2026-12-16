@@ -1,4 +1,4 @@
-/* منصة «نحو تحصيلي أعلى» — منطق التطبيق
+/* منصة «نحو تحصيلي فيزياء أعلى» — منطق التطبيق
    البيانات: window.CH (الفصول)، window.QX (بنوك الأسئلة الإضافية)، window.FIGS (الرسومات)، window.LABS (المختبر).
    التقدم يُحفظ محليًا في متصفح الطالبة فقط. */
 {
@@ -197,7 +197,7 @@ function home(){
   <div class="hero"><div class="wrap">
     <div>
       <span class="chip"><i></i>مبادرة تعليمية — الثانوية التاسعة والثمانون</span>
-      <h1>نحو <span>تحصيلي</span> أعلى</h1>
+      <h1>نحو <span>تحصيلي فيزياء</span> أعلى</h1>
       <p class="slogan">رحلتك نحو الإتقان والتميز</p>
       <div class="people"><span>إعداد: <b>د. هناء الزهراني</b></span><span>مديرة المدرسة: <b>سميرة فرساني</b></span></div>
       <p class="welcome">${welcome}</p>
@@ -509,7 +509,7 @@ function lab(id){
 
 /* ---------- لوحة التقدم وتقرير المهارات ---------- */
 function reportText(s){
-  const lines = [`تقرير مهارات الفيزياء — منصة «نحو تحصيلي أعلى»`, `التاريخ: ${today()}`, `الفصول المتقنة: ${s.mastered.length} من ${TOTAL}`, `الأسئلة المجاب عنها: ${s.answered} · الدقة: ${s.pct}٪`, `الاختبارات المحاكية: ${mem.mocks.length}${mem.mocks.length?` · آخر نتيجة ${mem.mocks[mem.mocks.length-1].pct}٪`:''}`, ''];
+  const lines = [`تقرير مهارات الفيزياء — منصة «نحو تحصيلي فيزياء أعلى»`, `التاريخ: ${today()}`, `الفصول المتقنة: ${s.mastered.length} من ${TOTAL}`, `الأسئلة المجاب عنها: ${s.answered} · الدقة: ${s.pct}٪`, `الاختبارات المحاكية: ${mem.mocks.length}${mem.mocks.length?` · آخر نتيجة ${mem.mocks[mem.mocks.length-1].pct}٪`:''}`, ''];
   for(const c of CH){ const r=mem.ch[c.id]; const ls=s.L.filter(l=>l.cid===c.id); if(!r && !ls.length) continue;
     lines.push(`الفصل ${c.id}: ${c.t}${r?` — أفضل نتيجة ${r.best}٪`:''}`);
     ls.forEach(l=>lines.push(`   • ${l.l} ${l.name}: ${Math.round(l.p*100)}٪ (${l.c}/${l.n})`)); }
