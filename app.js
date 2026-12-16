@@ -567,7 +567,7 @@ $('#sq').oninput=()=>{ const q=norm($('#sq').value.trim()); if(q.length<2){ $('#
 
 /* ---------- عداد الزيارات ---------- */
 function counter(){
-  const el = $('#counter');
+  const el = $('#counter'); if(!el) return;
   try{ if(!sessionStorage.getItem('nt_seen')){ sessionStorage.setItem('nt_seen','1'); mem.visits=(mem.visits||0)+1; save(); } }catch(e){}
   el.innerHTML = `<small>عدد زياراتك للمنصة</small><b>${mem.visits||1}</b><small>عداد محلي يحسب زياراتك على هذا الجهاز فقط. عرض العدد الكلي لجميع الزوار يحتاج إلى ربط المنصة بخدمة عداد خارجية عند استضافتها.</small>`;
   if(CONFIG.counterApi){
