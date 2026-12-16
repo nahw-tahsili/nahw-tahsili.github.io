@@ -4,7 +4,7 @@
 {
 const CONFIG = {
   // لتفعيل عداد زيارات مشترك عند استضافة المنصة على موقع خاص: ضعي هنا رابط خدمة عداد تعيد JSON فيه الحقل count أو value.
-  counterApi: '',
+  counterApi: 'https://abacus.jasoncameron.dev/hit/nahw-tahsili/visits',
   chapterTest: 15,          // عدد أسئلة اختبار الفصل
   practiceSize: 8,          // عدد أسئلة جولة التدريب
   secondsPerQ: 90,
@@ -566,14 +566,7 @@ $('#sq').oninput=()=>{ const q=norm($('#sq').value.trim()); if(q.length<2){ $('#
   $('#sres').querySelectorAll('a').forEach(a=>a.onclick=closeSearch); };
 
 /* ---------- عداد الزيارات ---------- */
-function counter(){
-  const el = $('#counter'); if(!el) return;
-  try{ if(!sessionStorage.getItem('nt_seen')){ sessionStorage.setItem('nt_seen','1'); mem.visits=(mem.visits||0)+1; save(); } }catch(e){}
-  el.innerHTML = `<small>عدد زياراتك للمنصة</small><b>${mem.visits||1}</b><small>عداد محلي يحسب زياراتك على هذا الجهاز فقط. عرض العدد الكلي لجميع الزوار يحتاج إلى ربط المنصة بخدمة عداد خارجية عند استضافتها.</small>`;
-  if(CONFIG.counterApi){
-    fetch(CONFIG.counterApi).then(r=>r.json()).then(j=>{const n=j.count??j.value; if(Number.isFinite(+n)) el.innerHTML=`<small>عدد زيارات المنصة</small><b>${(+n).toLocaleString('ar-SA')}</b><small>عداد مشترك لجميع الزوار</small>`;}).catch(()=>{});
-  }
-}
+function counter(){ const el=document.getElementById('counter'); if(!el||!CONFIG.counterApi) return; let n=null; try{ n=sessionStorage.getItem('nt_count'); }catch(e){} const show=v=>{ if(v!==null&&v!==''&&Number.isFinite(+v)){ el.innerHTML=`<small>عدد زيارات المنصة</small><b>${(+v).toLocaleString(mem.digits==='en'?'en-US':'ar-SA')}</b><small>عداد مشترك لجميع الزوار</small>`; el.hidden=false; } }; if(n!==null){ show(n); return; } fetch(CONFIG.counterApi).then(r=>r.json()).then(j=>{ const v=j.count??j.value; try{ sessionStorage.setItem('nt_count', v); }catch(e){} show(v); }).catch(()=>{}); }
 
 /* ---------- التوجيه ---------- */
 let lastRoute = '';
